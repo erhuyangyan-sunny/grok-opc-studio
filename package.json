@@ -1,0 +1,43 @@
+{
+  "name": "grok-opc-studio",
+  "version": "0.1.0",
+  "description": "Zero-dependency CLI and web workbench turning solo-builder editorial critique and anti-AI-slop writing workflows into runnable xAI Grok API tools.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Sunny (erhuyangyan-sunny)",
+  "homepage": "https://github.com/erhuyangyan-sunny/grok-opc-studio",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/erhuyangyan-sunny/grok-opc-studio.git"
+  },
+  "keywords": [
+    "grok",
+    "xai",
+    "cli",
+    "ai-slop",
+    "linter",
+    "editorial-critique",
+    "solo-builder",
+    "opc",
+    "writing-workflow"
+  ],
+  "bin": {
+    "grok-opc": "./bin/grok-opc.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "web",
+    "README.md",
+    "README_zh.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "start": "node bin/grok-opc.mjs serve",
+    "demo": "node bin/grok-opc.mjs critique \"Why solo builders burn out using AI\" --demo"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
