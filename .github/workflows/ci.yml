@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [20, 22]
+
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: Syntax check
+        run: |
+          node --check bin/grok-opc.mjs
+          node --check src/slop-linter.mjs
+          node --check src/prompts.mjs
+          node --check src/grok-client.mjs
+          node --check src/server.mjs
+          node --check web/app.js
+      - name: Run unit & integration tests
+        run: npm test
