@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grok OPC Studio — Anti-AI-Slop Linter &amp; Editorial Critique</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="badge-dot" aria-hidden="true"></span>
+        <div>
+          <h1 class="brand-title">grok-opc-studio</h1>
+          <p class="brand-sub">Anti-AI-slop linter &amp; blunt editorial workbench for the xAI Grok API</p>
+        </div>
+      </div>
+      <div class="topbar-meta">
+        <span class="pill">Zero Dependencies</span>
+        <span class="pill pill-accent">MIT Open Source</span>
+      </div>
+    </header>
+
+    <section class="key-bar" aria-label="API mode configuration">
+      <div class="key-bar-left">
+        <label for="apiKeyInput" class="key-label">Optional <code>XAI_API_KEY</code></label>
+        <input
+          id="apiKeyInput"
+          type="password"
+          placeholder="Paste xai-... to call Grok live (leave blank for instant demo)"
+          autocomplete="off"
+          spellcheck="false"
+        />
+      </div>
+      <div class="key-bar-right">
+        <span id="modeIndicator" class="mode-pill mode-demo">Demo Mode (Offline)</span>
+        <span class="key-note">Kept in browser memory only — never saved or logged.</span>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="Workbench modes">
+      <button class="tab active" role="tab" aria-selected="true" data-tab="lint">
+        01 · AI-Slop Linter <span class="tab-tag">Local</span>
+      </button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="critique">
+        02 · Editorial Critique <span class="tab-tag">Skill 05</span>
+      </button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="rewrite">
+        03 · Rewrite &amp; X Thread <span class="tab-tag">Skill 01</span>
+      </button>
+    </nav>
+
+    <main class="workspace">
+      <!-- TAB 1: LINTER -->
+      <section id="panel-lint" class="panel active" role="tabpanel">
+        <div class="grid-two">
+          <div class="card">
+            <div class="card-head">
+              <h2>Draft Input (ZH / EN)</h2>
+              <div class="sample-row">
+                <button type="button" class="btn-ghost" id="sampleEnBtn">Load EN Slop Sample</button>
+                <button type="button" class="btn-ghost" id="sampleZhBtn">Load ZH Slop Sample</button>
+                <button type="button" class="btn-ghost" id="sampleCleanBtn">Load Clean Sample</button>
+              </div>
+            </div>
+            <textarea
+              id="lintInput"
+              rows="12"
+              placeholder="Paste any Chinese or English draft to detect banned AI-slop buzzwords, cliché openers, and stacked patterns instantly..."
+            ></textarea>
+            <div class="card-foot">
+              <span class="muted">100% deterministic &amp; local. Zero tokens spent.</span>
+              <button type="button" class="btn-primary" id="runLintBtn">Run Slop Linter</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Human-Voice Score</h2>
+              <span id="lintGradeBadge" class="grade-badge grade-a">—</span>
+            </div>
+            <div class="score-strip">
+              <div class="score-num" id="lintScoreNum">--</div>
+              <div class="score-meta">
+                <div class="score-bar-track">
+                  <div class="score-bar-fill" id="lintScoreBar" style="width: 0%"></div>
+                </div>
+                <p id="lintSummary" class="muted">Paste text or load a sample to inspect AI-slop signals.</p>
+              </div>
+            </div>
+            <div class="highlight-box" id="lintHighlight" aria-live="polite">
+              <span class="muted">Flagged phrases will be highlighted inline here.</span>
+            </div>
+            <div class="findings-list" id="lintFindings"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: CRITIQUE -->
+      <section id="panel-critique" class="panel" role="tabpanel" hidden>
+        <div class="grid-two">
+          <div class="card">
+            <div class="card-head">
+              <h2>Rough Topic / Thesis</h2>
+              <span class="tab-tag">Kills weak ideas fast</span>
+            </div>
+            <textarea
+              id="critiqueInput"
+              rows="6"
+              placeholder="e.g., Why solo builders burn out collecting AI prompts instead of shipping"
+            >Why solo builders burn out collecting AI prompts instead of shipping</textarea>
+
+            <div class="field-row">
+              <label class="field">
+                <span>Platform</span>
+                <select id="critiquePlatform">
+                  <option value="x" selected>X / Twitter (&lt;= 280 chars)</option>
+                  <option value="blog">Blog / Newsletter</option>
+                  <option value="wechat">WeChat Official Account</option>
+                  <option value="xiaohongshu">Xiaohongshu</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Output Language</span>
+                <select id="critiqueLang">
+                  <option value="en" selected>English</option>
+                  <option value="zh">简体中文</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="card-foot">
+              <span class="muted">4-dim score · 2 fatal flaws · 3 sharper angles · 3 questions</span>
+              <button type="button" class="btn-primary" id="runCritiqueBtn">Run Editorial Critique</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Editor Report</h2>
+              <span id="critiqueStatus" class="status-tag">Ready</span>
+            </div>
+            <pre id="critiqueOutput" class="output-box">Click "Run Editorial Critique" to test the Skill 05 rubric (offline demo works with zero API key).</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: REWRITE & X THREAD -->
+      <section id="panel-rewrite" class="panel" role="tabpanel" hidden>
+        <div class="grid-two">
+          <div class="card">
+            <div class="card-head">
+              <h2>Draft or Milestone</h2>
+              <div class="sample-row">
+                <button type="button" class="btn-ghost" id="modeRewriteBtn" data-active="true">Rewrite (Skill 01)</button>
+                <button type="button" class="btn-ghost" id="modeXAngleBtn">X Thread (&lt;= 280c)</button>
+              </div>
+            </div>
+            <textarea
+              id="rewriteInput"
+              rows="8"
+              placeholder="Paste a rough draft to rewrite cleanly, or describe a shipping milestone for a 3-post X thread..."
+            >In today's fast-paced world, solo builders must leverage AI to seamlessly unlock the full potential of their content pipeline. Moreover, it is worth noting that this is a game-changer.</textarea>
+
+            <div class="field-row">
+              <label class="field">
+                <span>Output Language</span>
+                <select id="rewriteLang">
+                  <option value="en" selected>English</option>
+                  <option value="zh">简体中文</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Action</span>
+                <select id="rewriteModeSelect">
+                  <option value="rewrite" selected>Anti-AI-Slop Rewrite (Skill 01)</option>
+                  <option value="x-angle">3-Post X Build-in-Public Thread</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="card-foot">
+              <span class="muted" id="rewriteLintHint">Linter runs automatically before rewriting.</span>
+              <button type="button" class="btn-primary" id="runRewriteBtn">Generate With Grok</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Output</h2>
+              <span id="rewriteStatus" class="status-tag">Ready</span>
+            </div>
+            <pre id="rewriteOutput" class="output-box">Click "Generate With Grok" to run the anti-AI-slop rewrite or build a free-account-safe 3-post X thread.</pre>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>
+        Built by <strong>Sunny</strong> (<code>erhuyangyan-sunny</code>) · Companion to
+        <a href="https://github.com/erhuyangyan-sunny/opc-no-burnout-kit" target="_blank" rel="noopener noreferrer">opc-no-burnout-kit</a>
+      </div>
+      <div>
+        <a href="https://github.com/erhuyangyan-sunny/grok-opc-studio" target="_blank" rel="noopener noreferrer">GitHub</a>
+        · MIT License · Pure Node.js ESM
+      </div>
+    </footer>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
